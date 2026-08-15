@@ -457,25 +457,6 @@ st.markdown(
 
 
 # ============================================================
-# SYSTEM INFORMATION
-# ============================================================
-
-if torch.cuda.is_available():
-
-    st.success(
-        "🚀 GPU detected — AI summarization is running "
-        "on GPU."
-    )
-
-else:
-
-    st.info(
-        "💻 Running on CPU — summarization may take "
-        "some time for large documents."
-    )
-
-
-# ============================================================
 # INPUT TABS
 # ============================================================
 
