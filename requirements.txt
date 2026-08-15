@@ -1,5 +1,7 @@
 streamlit
 nltk
 newspaper3k
-scikit-learn
 lxml[html_clean]
+transformers
+torch
+sentencepiece
