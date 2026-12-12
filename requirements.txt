@@ -5,3 +5,5 @@ newspaper4k==0.9.6.1
 transformers
 torch
 sentencepiece
+numpy
+scikit-learn
