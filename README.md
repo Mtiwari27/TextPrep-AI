@@ -1,102 +1,114 @@
-# TextPrep AI 📝
+# TextPrep AI – Text & Article Summarization
 
-TextPrep AI is an AI-powered application for summarizing user-provided text and online news articles. It uses the **BART Transformer model (`facebook/bart-large-cnn`)** to generate abstractive summaries.
+TextPrep AI is a Python-based NLP application that generates **extractive summaries** from user-provided text and online news articles. It identifies important sentences from the input and combines them to produce a shorter version while preserving key information.
+
+The application provides a simple interface through Streamlit, allowing users to enter text directly or provide an article URL for summarization.
 
 ## Features
 
-- Summarize user-provided text.
-- Summarize online news articles using their URLs.
-- Transformer-based abstractive summarization with BART.
-- Sentence-based chunking for long documents.
-- Multi-stage summarization for documents that exceed the model's input limit.
-- Dynamic summary generation length based on input size.
-- Displays original word count, summary word count and length reduction.
+- **Text Summarization:** Generate extractive summaries from user-provided text.
+- **Article Summarization:** Extract and summarize content directly from online news article URLs.
+- **Article Extraction:** Retrieve article content using Newspaper4k.
+- **Sentence Ranking:** Identify important sentences using NLP techniques.
+- **Interactive Interface:** Use the application through a Streamlit-based web interface.
 
 ## Technologies Used
 
-- Python
-- Streamlit
-- Newspaper4k
-- NLTK
-- Hugging Face Transformers
-- BART (`facebook/bart-large-cnn`)
-- PyTorch
+| Technology | Purpose |
+|---|---|
+| Python | Core programming language |
+| Streamlit | Web application interface |
+| Newspaper4k | Extracting text from online articles |
+| NLTK | Text processing and sentence tokenization |
+| TF-IDF | Converting sentences into numerical feature vectors |
+| Cosine Similarity | Measuring similarity between sentences |
+| TextRank | Ranking sentences based on their importance |
+| Scikit-learn | TF-IDF vectorization and similarity calculations |
 
-## Installation
+## Project Pipeline
 
-### 1. Clone the repository
+The application follows the workflow below:
+
+```text
+              User Input
+                  |
+          +-------+-------+
+          |               |
+      Enter Text       Article URL
+          |               |
+          |          Newspaper4k
+          |          Article Extraction
+          |               |
+          +-------+-------+
+                  |
+             Input Text
+                  |
+          Text Preprocessing
+                  |
+         Sentence Tokenization
+                  |
+            TF-IDF Vectorization
+                  |
+          Sentence Similarity
+                  |
+          Sentence Ranking
+           (TextRank-based)
+                  |
+         Important Sentences
+                  |
+        Extractive Summary
+                  |
+          Streamlit Interface
+                  |
+           Display Summary
+```
+
+### How It Works
+
+1. **Input:** The user provides text directly or enters the URL of an online news article.
+2. **Article Extraction:** For URL-based input, Newspaper4k extracts the article content.
+3. **Text Preprocessing:** The extracted or entered text is processed and divided into individual sentences using NLTK.
+4. **TF-IDF Vectorization:** Sentences are converted into numerical vectors based on the importance of their words.
+5. **Sentence Similarity:** Cosine Similarity is used to measure relationships between sentence vectors.
+6. **Sentence Ranking:** Important sentences are ranked using the TextRank-based approach.
+7. **Summary Generation:** The top-ranked sentences are selected to form an extractive summary.
+8. **Output:** The generated summary is displayed through the Streamlit interface.
+
+## Installation and Setup
+
+### 1. Clone the Repository
 
 ```bash
 git clone https://github.com/Mtiwari27/TextPrep-AI.git
+```
+
+### 2. Navigate to the Project Directory
+
+```bash
 cd TextPrep-AI
 ```
 
-### 2. Create and activate a virtual environment (recommended)
-
-Windows:
-
-```bash
-python -m venv venv
-venv\Scripts\activate
-```
-
-macOS / Linux:
-
-```bash
-python -m venv venv
-source venv/bin/activate
-```
-
-### 3. Install dependencies
+### 3. Install Dependencies
 
 ```bash
 pip install -r requirements.txt
 ```
 
-### 4. Run the application
+### 4. Run the Application
 
 ```bash
 streamlit run app.py
 ```
 
-The BART model is downloaded from Hugging Face the first time the application loads. The first launch can therefore take longer and requires an internet connection.
+The application will open in your default browser.
 
-## How It Works
+## Extractive Summarization
 
-```text
-                 Text Input / Article URL
-                           |
-                           v
-                  Article Extraction
-                    (Newspaper4k)
-                           |
-                           v
-                 Text Preprocessing
-                    (NLTK)
-                           |
-                           v
-                 Sentence-based Chunking
-                           |
-                           v
-                  BART Transformer
-                (facebook/bart-large-cnn)
-                           |
-                           v
-               Abstractive Summary Output
-                           |
-                           v
-             Word Count and Length Reduction
-```
+TextPrep AI uses an extractive summarization approach. Instead of generating entirely new sentences, it identifies and selects important sentences from the original input.
 
-For long documents, TextPrep AI divides the input into smaller chunks, summarizes each chunk, and combines the results. If the combined text is still too long for BART, it performs additional reduction passes.
-
-## Article Extraction Note
-
-Newspaper4k extracts article content from supported webpages. Some websites may block automated requests, require JavaScript rendering, or return incomplete content. In such cases, use the Text Summarizer tab to paste the article text manually.
+This approach helps retain the original wording and key information while reducing the overall length of the text.
 
 ## Project Team
-
-**Group 9**
 
 - Nikhil Thakur
 - Mukund Tiwari
@@ -104,4 +116,4 @@ Newspaper4k extracts article content from supported webpages. Some websites may 
 
 ## License
 
-This project was developed for academic and educational purposes.
+This project is available for educational and learning purposes. Add a license file to the repository if you intend to distribute it under a specific open-source license.
