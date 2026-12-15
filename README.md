@@ -25,43 +25,41 @@ The application provides a simple interface through Streamlit, allowing users to
 | TextRank | Ranking sentences based on their importance |
 | Scikit-learn | TF-IDF vectorization and similarity calculations |
 
+
 ## Project Pipeline
 
-The application follows the workflow below:
+The following flowchart illustrates the workflow of TextPrep AI:
 
-```text
-              User Input
-                  |
-          +-------+-------+
-          |               |
-      Enter Text       Article URL
-          |               |
-          |          Newspaper4k
-          |          Article Extraction
-          |               |
-          +-------+-------+
-                  |
-             Input Text
-                  |
-          Text Preprocessing
-                  |
-         Sentence Tokenization
-                  |
-            TF-IDF Vectorization
-                  |
-          Sentence Similarity
-                  |
-          Sentence Ranking
-           (TextRank-based)
-                  |
-         Important Sentences
-                  |
-        Extractive Summary
-                  |
-          Streamlit Interface
-                  |
-           Display Summary
+```mermaid
+flowchart TD
+    A([User Input]) --> B{Input Type}
+
+    B -->|Text| C[User-Provided Text]
+    B -->|URL| D[Newspaper4k]
+    
+    D --> E[Extract Article Content]
+    C --> F[Input Text]
+    E --> F
+
+    F --> G[Text Preprocessing]
+    G --> H[Sentence Tokenization]
+    H --> I[TF-IDF Vectorization]
+    I --> J[Cosine Similarity]
+    J --> K[TextRank-Based Sentence Ranking]
+    K --> L[Select Important Sentences]
+    L --> M[Generate Extractive Summary]
+    M --> N[Display Summary]
+    N --> O([Streamlit Application])
+
+    classDef input fill:#dbeafe,stroke:#2563eb,color:#1e3a8a
+    classDef process fill:#f3e8ff,stroke:#9333ea,color:#581c87
+    classDef output fill:#dcfce7,stroke:#16a34a,color:#14532d
+
+    class A,B,C,D,E,F input
+    class G,H,I,J,K,L process
+    class M,N,O output
 ```
+
 
 ### How It Works
 
